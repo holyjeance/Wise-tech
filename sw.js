@@ -2,7 +2,7 @@
    Page et fichiers : on affiche tout de suite la copie enregistrée, puis on la met à jour
    en arrière-plan. Une modification du site apparaît donc à l'ouverture suivante.
    Pour repartir d'un cache propre, changez VERSION. */
-const VERSION = 'wise-tech-2027-01-02';
+const VERSION = 'wise-tech-2027-01-02b';
 const CORE = [
   './index.html',
   './manifest.webmanifest',

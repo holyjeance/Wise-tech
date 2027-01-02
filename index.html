@@ -171,7 +171,7 @@ footer a{color:var(--night-fg);text-underline-offset:3px}
 @media (max-width:860px){footer .cols{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){footer .cols{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-.pwa-box{display:grid;gap:10px;justify-items:start;margin-top:18px}.pwa-box .btn{font-size:.95rem}.pwa-box small{color:var(--night-muted);line-height:1.5}
+.pwa-box{display:grid;gap:12px;justify-items:start;margin-top:18px}.pwa-box .btn{font-size:.95rem}.how{display:grid;gap:8px;font-size:.92rem;color:var(--night-muted);line-height:1.55}.install-bar{background:var(--surface);border-bottom:1px solid var(--line)}.install-bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-block:10px}.install-bar p{flex:1 1 260px;min-width:0;font-weight:500}.bar-actions{display:flex;gap:10px}.install-bar .btn{padding:8px 18px;font-size:.95rem}.install-bar .x{background:none;border:1px solid var(--line);color:var(--fg);border-radius:4px;padding:8px 14px;cursor:pointer;font:500 .95rem var(--body)}
 </style>
 </head>
 <body>
@@ -204,6 +204,7 @@ footer a{color:var(--night-fg);text-underline-offset:3px}
   </div>
 </header>
 
+<div class="install-bar" id="installBar" hidden><div class="wrap"><p>Installez Wise-tech sur votre appareil pour l'ouvrir comme une application, même sans connexion.</p><div class="bar-actions"><button class="btn" type="button" id="installNow">Installer</button><button class="x" type="button" id="installLater">Plus tard</button></div></div></div>
 <main>
 <!-- ACCUEIL -->
 <section class="view" id="accueil">
@@ -460,7 +461,7 @@ footer a{color:var(--night-fg);text-underline-offset:3px}
 <div class="cable" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <footer>
   <div class="wrap cols">
-    <div><h3>Wise-tech</h3><p>Technologie informatique : web, logiciels, réseaux, maintenance et formation.</p><div class="pwa-box" id="pwaBox" hidden><button class="btn ghost" type="button" id="installBtn" hidden>Installer l'application</button><small id="iosHint" hidden>Sur iPhone : touchez le bouton Partager, puis « Sur l'écran d'accueil ».</small></div></div>
+    <div><h3>Wise-tech</h3><p>Technologie informatique : web, logiciels, réseaux, maintenance et formation.</p><div class="pwa-box" id="pwaBox" hidden><button class="btn ghost" type="button" id="installBtn" aria-expanded="false" aria-controls="howInstall">Installer l'application</button><div class="how" id="howInstall" hidden><p>Android (Chrome) : touchez ⋮ en haut à droite, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».</p><p>iPhone (Safari) : touchez Partager, puis « Sur l'écran d'accueil ».</p><p>Ordinateur (Chrome ou Edge) : cliquez sur l'icône d'installation à droite de la barre d'adresse.</p></div></div></div>
     <div><h3>Coordonnées</h3><ul>
       <li data-c="adresse">Adresse à compléter</li>
       <li>Tél. : <span data-c="telephone">à compléter</span></li>

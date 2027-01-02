@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111e34" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wise-tech">
+<title>Wise-tech</title>
+<meta name="claude:search" content="Site vitrine de Wise-tech, entreprise de technologie informatique. Il présente les services (web et logiciel, réseaux et maintenance, formation), l'équipe, les réalisations, les actualités et un formulaire de contact. Carrousel d'accueil bleu nuit avec des touches orange.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" crossorigin="anonymous">
+<style>
+/* Plan : en-tête fixe, carrousel bleu nuit, bande de câblage réseau (T568B), grilles, pied de page en colonnes */
+:root{
+  --bg:#f5f8fc; --surface:#ffffff; --fg:#0f2038; --muted:#4d5e78; --line:#d6dfec;
+  --accent:#1258c4; --accent-fg:#ffffff; --cta:#f28a14; --cta-fg:#1c1002;
+  --night:#0d2142; --night-2:#17335f; --night-fg:#f3f7ff; --night-muted:#b7c7e4; --night-line:#35548a;
+  --w-orange:#f28a14; --w-green:#22a366; --w-blue:#3b86f5; --w-brown:#94633f; --w-white:#ffffff;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a1322; --surface:#111e34; --fg:#e8eef8; --muted:#a3b3cd; --line:#26395a;
+  --accent:#78a9ff; --accent-fg:#06142c; --night:#08182f; --night-2:#132a4f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a1322; --surface:#111e34; --fg:#e8eef8; --muted:#a3b3cd; --line:#26395a;
+  --accent:#78a9ff; --accent-fg:#06142c; --night:#08182f; --night-2:#132a4f; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
+img,svg{max-width:100%}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--cta);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:800}
+h3{font-size:1.2rem;font-weight:600}
+p{margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* En-tête */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px;position:relative}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font-family:var(--display);font-weight:800;font-size:1.35rem}
+nav{display:flex;align-items:center;gap:4px}
+nav a{color:var(--fg);text-decoration:none;font-weight:500;padding:8px 12px;border-radius:4px;display:block}
+nav a:hover{color:var(--accent)}
+nav a[aria-current="page"]{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+nav a.nav-cta{background:var(--cta);color:var(--cta-fg);margin-left:8px;text-decoration:none}
+.has-sub{position:relative;display:flex;align-items:center}
+.has-sub>a{padding-right:2px}
+.sub-toggle{background:none;border:0;color:var(--fg);cursor:pointer;padding:8px 8px 8px 4px;font-size:.8rem}
+.sub{display:none;position:absolute;top:100%;left:0;min-width:180px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px;box-shadow:0 12px 30px rgba(6,20,44,.18)}
+.has-sub:hover .sub,.has-sub:focus-within .sub,.has-sub.open .sub{display:block}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--fg);border-radius:4px;padding:8px 14px;font:600 .95rem var(--body);cursor:pointer}
+@media (max-width:760px){
+  .menu-btn{display:block}
+  .js nav{display:none}
+  nav{position:absolute;left:0;right:0;top:100%;background:var(--surface);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:8px 16px 16px}
+  .js nav.open{display:flex}
+  .has-sub{flex-direction:column;align-items:stretch}
+  .sub-toggle{display:none}
+  .sub{display:block;position:static;border:0;box-shadow:none;padding:0 0 0 16px}
+  nav a.nav-cta{margin:8px 0 0;text-align:center}
+}
+html:not(.js) header{position:static}
+@media (max-width:760px){html:not(.js) nav{position:static}html:not(.js) .bar{flex-wrap:wrap}html:not(.js) .menu-btn{display:none}}
+
+/* Vues */
+.js .view:not(.active){display:none}
+
+/* Carrousel */
+.hero{background:var(--night);color:var(--night-fg)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start}
+.slide .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center;padding-block:48px 28px}
+.slide .wrap>*{min-width:0}
+.greet{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.02;letter-spacing:-.02em;margin:0 0 14px}
+.lead{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--night-muted);max-width:34ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-block;background:var(--cta);color:var(--cta-fg);border:2px solid var(--cta);border-radius:4px;padding:11px 20px;font:600 1rem var(--body);text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:var(--night-fg);border-color:var(--night-line)}
+.btn.line{background:transparent;color:var(--accent);border-color:var(--accent)}
+.art{width:100%;height:auto;display:block}
+.art text{font-family:var(--mono);font-size:13px}
+.controls{display:flex;align-items:center;gap:10px;padding-block:0 26px;flex-wrap:wrap}
+.ctl{background:transparent;color:var(--night-fg);border:1px solid var(--night-line);border-radius:4px;min-width:40px;height:36px;cursor:pointer;font:500 .9rem var(--body);padding:0 10px}
+.dots{display:flex;gap:6px;margin:0 4px}
+.dot{width:28px;height:28px;border:0;background:transparent;cursor:pointer;padding:0;display:grid;place-items:center}
+.dot::after{content:"";width:22px;height:6px;border-radius:2px;background:var(--night-line)}
+.dot[aria-current="true"]::after{background:var(--cta)}
+@media (max-width:760px){.slide .wrap{grid-template-columns:1fr;gap:20px;padding-block:32px 16px}}
+
+/* Bande T568B : les 8 fils d'un câble réseau */
+.cable{display:grid;grid-template-columns:repeat(8,1fr);height:9px}
+.cable i:nth-child(1){background:repeating-linear-gradient(115deg,var(--w-orange) 0 7px,var(--w-white) 7px 14px)}
+.cable i:nth-child(2){background:var(--w-orange)}
+.cable i:nth-child(3){background:repeating-linear-gradient(115deg,var(--w-green) 0 7px,var(--w-white) 7px 14px)}
+.cable i:nth-child(4){background:var(--w-blue)}
+.cable i:nth-child(5){background:repeating-linear-gradient(115deg,var(--w-blue) 0 7px,var(--w-white) 7px 14px)}
+.cable i:nth-child(6){background:var(--w-green)}
+.cable i:nth-child(7){background:repeating-linear-gradient(115deg,var(--w-brown) 0 7px,var(--w-white) 7px 14px)}
+.cable i:nth-child(8){background:var(--w-brown)}
+
+/* Sections */
+.sec{padding-block:64px}
+.sec.alt{background:var(--surface);border-block:1px solid var(--line)}
+.split{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px}
+.split>*,.grid>*{min-width:0}
+.prose{display:grid;gap:16px;max-width:65ch}
+.intro{color:var(--muted);max-width:60ch;margin-top:10px}
+.grid{display:grid;gap:20px;margin-top:32px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}}
+@media (max-width:760px){.split{grid-template-columns:1fr;gap:20px}.sec{padding-block:44px}.g2{grid-template-columns:1fr}}
+@media (max-width:460px){.g4{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.sec.alt .card{background:var(--bg)}
+.card ul{margin:0;padding-left:18px;color:var(--muted)}
+.card p{color:var(--muted)}
+.ico{width:44px;height:44px;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--line);padding-top:16px}
+.steps li::before{content:counter(s);font:500 1.6rem var(--mono);color:var(--accent);display:block;margin-bottom:6px}
+.steps p{color:var(--muted)}
+.band{background:var(--night);color:var(--night-fg)}
+.band .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding-block:44px}
+.pagehead{background:var(--night);color:var(--night-fg)}
+.pagehead .wrap{padding-block:44px}
+.pagehead h2{font-size:clamp(2rem,5vw,3rem)}
+.pagehead p{color:var(--night-muted);margin-top:8px;max-width:60ch}
+.tag{align-self:flex-start;font:500 .75rem var(--mono);border:1px dashed var(--muted);color:var(--muted);border-radius:3px;padding:2px 8px}
+.avatar{width:72px;height:72px;border-radius:50%;background:var(--night-2);display:grid;place-items:center}
+.thumb{background:var(--night-2);border-radius:6px;aspect-ratio:16/9;width:100%;display:grid;place-items:center}
+.thumb svg{width:56px;height:56px;fill:none;stroke:var(--night-muted);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+time{font:500 .85rem var(--mono);color:var(--muted)}
+
+/* Formulaire */
+form{display:grid;gap:14px}
+label{display:grid;gap:5px;font-weight:500;font-size:.95rem}
+input,select,textarea{font:400 1rem var(--body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:11px 12px;width:100%}
+textarea{min-height:120px;resize:vertical}
+#result{display:grid;gap:12px;margin-top:20px}
+.coords{display:grid;gap:14px;margin:0}
+.coords dt{font:500 .8rem var(--mono);color:var(--muted)}
+.coords dd{margin:2px 0 0;font-weight:500;overflow-wrap:anywhere}
+
+/* Pied de page */
+footer{background:var(--night);color:var(--night-fg);border-top:1px solid var(--night-line)}
+footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px;padding-block:48px 28px}
+footer .cols>*{min-width:0;overflow-wrap:anywhere}
+footer h3{font-size:1.05rem;margin-bottom:12px}
+footer p,footer li{color:var(--night-muted)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{color:var(--night-fg);text-underline-offset:3px}
+.copy{border-top:1px solid var(--night-line);padding-block:18px;color:var(--night-muted);font-size:.9rem}
+@media (max-width:860px){footer .cols{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){footer .cols{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.pwa-box{display:grid;gap:10px;justify-items:start;margin-top:18px}.pwa-box .btn{font-size:.95rem}.pwa-box small{color:var(--night-muted);line-height:1.5}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#accueil">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="8" style="fill:var(--night)"/>
+        <polyline points="7,12 13,29 20,17 27,29 33,12" fill="none" stroke="#f3f7ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="7" cy="12" r="3" style="fill:var(--w-blue)"/><circle cx="33" cy="12" r="3" style="fill:var(--w-green)"/><circle cx="20" cy="17" r="3.6" style="fill:var(--cta)"/>
+      </svg>
+      Wise-tech
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Menu principal">
+      <a href="#accueil">Accueil</a>
+      <div class="has-sub" id="hasSub">
+        <a href="#a-propos">À propos</a>
+        <button type="button" class="sub-toggle" id="subBtn" aria-expanded="false" aria-label="Ouvrir le sous-menu À propos">▼</button>
+        <div class="sub">
+          <a href="#equipe">L'équipe</a>
+          <a href="#projets">Nos projets</a>
+        </div>
+      </div>
+      <a href="#realisations">Réalisations</a>
+      <a href="#actualites">Actualités</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ACCUEIL -->
+<section class="view" id="accueil">
+  <h1 class="sr">Wise-tech, technologie informatique</h1>
+  <div class="hero" id="hero" aria-roledescription="carrousel" aria-label="Présentation de Wise-tech">
+    <div class="track" id="track" tabindex="0">
+
+      <article class="slide"><div class="wrap">
+        <div>
+          <p class="greet">Bienvenue</p>
+          <p class="lead">Des sites web et des logiciels conçus pour votre façon de travailler.</p>
+          <div class="actions"><a class="btn" href="#contact">Demander un devis</a><a class="btn ghost" href="#a-propos">Qui sommes-nous</a></div>
+        </div>
+        <svg class="art" viewBox="0 0 400 280" role="img" aria-label="Une page web en construction">
+          <rect x="20" y="20" width="360" height="240" rx="10" style="fill:var(--night-2);stroke:var(--night-line)" stroke-width="2"/>
+          <path d="M20 58H380" style="stroke:var(--night-line)" stroke-width="2"/>
+          <circle cx="42" cy="39" r="5" style="fill:var(--w-orange)"/><circle cx="60" cy="39" r="5" style="fill:var(--w-green)"/><circle cx="78" cy="39" r="5" style="fill:var(--w-blue)"/>
+          <g stroke-width="8" stroke-linecap="round">
+            <path d="M44 86H118" style="stroke:var(--w-orange)"/><path d="M132 86H190" style="stroke:var(--night-muted)"/>
+            <path d="M62 112H170" style="stroke:var(--w-blue)"/>
+            <path d="M62 138H96" style="stroke:var(--w-green)"/><path d="M110 138H196" style="stroke:var(--night-muted)"/>
+            <path d="M80 164H150" style="stroke:var(--night-muted)"/>
+            <path d="M62 190H132" style="stroke:var(--w-blue)"/>
+            <path d="M44 216H80" style="stroke:var(--w-orange)"/>
+          </g>
+          <rect x="228" y="80" width="130" height="156" rx="6" style="fill:var(--night-fg)"/>
+          <rect x="240" y="92" width="106" height="52" rx="3" style="fill:var(--w-blue)"/>
+          <path d="M240 162H330M240 180H346M240 198H306" style="stroke:var(--night-line)" stroke-width="7" stroke-linecap="round"/>
+          <rect x="240" y="210" width="60" height="16" rx="3" style="fill:var(--cta)"/>
+        </svg>
+      </div></article>
+
+      <article class="slide"><div class="wrap">
+        <div>
+          <p class="greet">Karibu</p>
+          <p class="lead">Des réseaux stables et bien câblés pour vos bureaux, écoles et organisations.</p>
+          <div class="actions"><a class="btn" href="#contact">Demander un devis</a><a class="btn ghost" href="#realisations">Voir les réalisations</a></div>
+        </div>
+        <svg class="art" viewBox="0 0 400 280" role="img" aria-label="Trois ordinateurs reliés à un commutateur réseau">
+          <g fill="none" stroke-width="5">
+            <path d="M70 108V160Q70 180 90 180H140Q160 180 160 200" style="stroke:var(--w-orange)"/>
+            <path d="M200 108V200" style="stroke:var(--w-green)"/>
+            <path d="M330 108V160Q330 180 310 180H260Q240 180 240 200" style="stroke:var(--w-blue)"/>
+          </g>
+          <g style="fill:var(--night-2);stroke:var(--night-muted)" stroke-width="2.5">
+            <rect x="22" y="36" width="96" height="66" rx="5"/><rect x="152" y="36" width="96" height="66" rx="5"/><rect x="282" y="36" width="96" height="66" rx="5"/>
+          </g>
+          <rect x="100" y="200" width="200" height="52" rx="7" style="fill:var(--night-2);stroke:var(--night-muted)" stroke-width="2.5"/>
+          <g style="fill:var(--night)"><rect x="150" y="212" width="20" height="16"/><rect x="190" y="212" width="20" height="16"/><rect x="230" y="212" width="20" height="16"/></g>
+          <g style="fill:var(--w-green)"><circle cx="160" cy="240" r="4"/><circle cx="200" cy="240" r="4"/><circle cx="240" cy="240" r="4"/></g>
+          <g style="fill:var(--night-fg)" text-anchor="middle"><text x="70" y="74">PC-01</text><text x="200" y="74">PC-02</text><text x="330" y="74">PC-03</text></g>
+        </svg>
+      </div></article>
+
+      <article class="slide"><div class="wrap">
+        <div>
+          <p class="greet">Kakwisa ya mbote</p>
+          <p class="lead">Maintenance et dépannage pour que vos ordinateurs restent en service.</p>
+          <div class="actions"><a class="btn" href="#contact">Signaler une panne</a></div>
+        </div>
+        <svg class="art" viewBox="0 0 400 280" role="img" aria-label="Un ordinateur portable affichant un diagnostic">
+          <rect x="70" y="30" width="260" height="180" rx="10" style="fill:var(--night-2);stroke:var(--night-muted)" stroke-width="2.5"/>
+          <path d="M40 228H360L342 250H58Z" style="fill:var(--night-muted)"/>
+          <g style="fill:var(--night-fg)">
+            <text x="96" y="68">Disque</text><text x="96" y="102">Mémoire</text><text x="96" y="136">Réseau</text><text x="96" y="170">Antivirus</text>
+          </g>
+          <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--w-green)">
+            <path d="M282 63l6 6 12-12M282 97l6 6 12-12M282 131l6 6 12-12M282 165l6 6 12-12"/>
+          </g>
+          <path d="M96 80H304M96 114H304M96 148H304" style="stroke:var(--night-line)" stroke-width="1.5"/>
+          <rect x="96" y="188" width="208" height="8" rx="3" style="fill:var(--night)"/><rect x="96" y="188" width="170" height="8" rx="3" style="fill:var(--cta)"/>
+        </svg>
+      </div></article>
+
+      <article class="slide"><div class="wrap">
+        <div>
+          <p class="greet">Boyeyi bolamu</p>
+          <p class="lead">Des formations pratiques en informatique pour vous et vos équipes.</p>
+          <div class="actions"><a class="btn" href="#contact">S'informer sur les formations</a></div>
+        </div>
+        <svg class="art" viewBox="0 0 400 280" role="img" aria-label="Une salle de formation avec un écran et trois ordinateurs">
+          <rect x="70" y="20" width="260" height="150" rx="6" style="fill:var(--night-fg)"/>
+          <g style="fill:var(--w-blue)"><rect x="100" y="112" width="30" height="36"/><rect x="142" y="92" width="30" height="56"/><rect x="184" y="72" width="30" height="76"/></g>
+          <rect x="226" y="48" width="30" height="100" style="fill:var(--cta)"/>
+          <path d="M92 148H304" style="stroke:var(--night-line)" stroke-width="3"/>
+          <g style="fill:var(--night-2);stroke:var(--night-muted)" stroke-width="2.5">
+            <rect x="40" y="194" width="80" height="50" rx="4"/><rect x="160" y="194" width="80" height="50" rx="4"/><rect x="280" y="194" width="80" height="50" rx="4"/>
+          </g>
+          <path d="M30 254H130M150 254H250M270 254H370" style="stroke:var(--night-muted)" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+      </div></article>
+    </div>
+    <div class="wrap controls">
+      <button class="ctl" type="button" id="prev" aria-label="Diapositive précédente">←</button>
+      <div class="dots" id="dots"></div>
+      <button class="ctl" type="button" id="next" aria-label="Diapositive suivante">→</button>
+      <button class="ctl" type="button" id="pause" aria-pressed="false">Pause</button>
+    </div>
+  </div>
+  <div class="cable" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <div class="sec"><div class="wrap split">
+    <h2>Notre but et notre mission</h2>
+    <div class="prose">
+      <p>Wise-tech est une entreprise de technologie informatique. Notre but est de rendre l'informatique utile et accessible aux entreprises, aux écoles, aux organisations et aux particuliers.</p>
+      <p>Notre mission est de proposer des solutions fiables, d'expliquer clairement nos choix et de rester disponibles après la livraison.</p>
+      <p><a class="btn line" href="#a-propos">En savoir plus</a></p>
+    </div>
+  </div></div>
+
+  <div class="sec alt"><div class="wrap">
+    <h2>Nos axes</h2>
+    <p class="intro">Trois domaines pour couvrir vos besoins informatiques.</p>
+    <div class="grid g3">
+      <article class="card">
+        <svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="7" width="36" height="30" rx="3"/><path d="M4 15h36M16 22l-5 5 5 5M28 22l5 5-5 5"/></svg>
+        <h3>Développement web et logiciel</h3>
+        <p>Des outils en ligne qui présentent votre activité et simplifient votre gestion.</p>
+        <ul><li>Sites vitrines et boutiques en ligne</li><li>Applications de gestion</li><li>Hébergement et nom de domaine</li></ul>
+      </article>
+      <article class="card">
+        <svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><rect x="16" y="5" width="12" height="10"/><rect x="4" y="29" width="12" height="10"/><rect x="28" y="29" width="12" height="10"/><path d="M22 15v7M10 29v-7h24v7"/></svg>
+        <h3>Réseaux et maintenance</h3>
+        <p>Un parc informatique installé proprement et entretenu dans la durée.</p>
+        <ul><li>Câblage et Wi-Fi</li><li>Dépannage et entretien des ordinateurs</li><li>Sauvegarde et protection des données</li></ul>
+      </article>
+      <article class="card">
+        <svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><path d="M3 16L22 8l19 8-19 8zM11 20v10c6 6 16 6 22 0V20M41 16v12"/></svg>
+        <h3>Formation et conseil</h3>
+        <p>Des séances pratiques pour que chacun soit à l'aise avec ses outils.</p>
+        <ul><li>Bureautique : Word, Excel, PowerPoint</li><li>Initiation à l'informatique et à Internet</li><li>Conseil avant l'achat de matériel</li></ul>
+      </article>
+    </div>
+  </div></div>
+
+  <div class="sec"><div class="wrap">
+    <h2>Comment nous travaillons</h2>
+    <ol class="grid g4 steps">
+      <li><h3>Écoute</h3><p>Vous décrivez votre besoin, vos contraintes et votre budget.</p></li>
+      <li><h3>Devis</h3><p>Nous proposons une solution, un prix et un délai.</p></li>
+      <li><h3>Réalisation</h3><p>Nous construisons ou installons, et vous suivez l'avancement.</p></li>
+      <li><h3>Suivi</h3><p>Nous formons les utilisateurs et assurons la maintenance.</p></li>
+    </ol>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Un projet informatique&nbsp;? Parlons-en.</h2>
+    <a class="btn" href="#contact">Nous contacter</a>
+  </div></div>
+</section>
+
+<!-- À PROPOS -->
+<section class="view" id="a-propos">
+  <div class="pagehead"><div class="wrap"><h2>À propos de Wise-tech</h2><p>Qui nous sommes et ce qui guide notre travail.</p></div></div>
+  <div class="sec"><div class="wrap split">
+    <h2>Qui sommes-nous</h2>
+    <div class="prose">
+      <p>Wise-tech est une entreprise spécialisée dans la technologie informatique. Nous accompagnons nos clients dans la création de leurs outils numériques, l'installation de leurs réseaux, l'entretien de leur matériel et la formation de leurs équipes.</p>
+      <p>Notre vision : une informatique que chacun comprend et peut utiliser au quotidien.</p>
+    </div>
+  </div></div>
+  <div class="sec alt"><div class="wrap">
+    <h2>Nos valeurs</h2>
+    <div class="grid g3">
+      <article class="card"><h3>Clarté</h3><p>Nous expliquons les choix techniques avec des mots simples et un devis détaillé.</p></article>
+      <article class="card"><h3>Fiabilité</h3><p>Nous livrons ce qui est convenu et nous testons avant de remettre le travail.</p></article>
+      <article class="card"><h3>Proximité</h3><p>Nous restons joignables après la livraison pour aider et corriger.</p></article>
+    </div>
+  </div></div>
+</section>
+
+<!-- ÉQUIPE -->
+<section class="view" id="equipe">
+  <div class="pagehead"><div class="wrap"><h2>L'équipe</h2><p>Les personnes qui suivent vos projets.</p></div></div>
+  <div class="sec"><div class="wrap">
+    <div class="grid g4" style="margin-top:0">
+      <article class="card"><div class="avatar" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" fill="#b7c7e4"><circle cx="20" cy="14" r="8"/><path d="M5 37c2-18 28-18 30 0z"/></svg></div><h3>Direction</h3><p>Nom à compléter</p></article>
+      <article class="card"><div class="avatar" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" fill="#b7c7e4"><circle cx="20" cy="14" r="8"/><path d="M5 37c2-18 28-18 30 0z"/></svg></div><h3>Développement</h3><p>Nom à compléter</p></article>
+      <article class="card"><div class="avatar" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" fill="#b7c7e4"><circle cx="20" cy="14" r="8"/><path d="M5 37c2-18 28-18 30 0z"/></svg></div><h3>Réseaux et support</h3><p>Nom à compléter</p></article>
+      <article class="card"><div class="avatar" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" fill="#b7c7e4"><circle cx="20" cy="14" r="8"/><path d="M5 37c2-18 28-18 30 0z"/></svg></div><h3>Formation</h3><p>Nom à compléter</p></article>
+    </div>
+  </div></div>
+</section>
+
+<!-- PROJETS -->
+<section class="view" id="projets">
+  <div class="pagehead"><div class="wrap"><h2>Nos projets</h2><p>Ce que Wise-tech veut mettre en place.</p></div></div>
+  <div class="sec"><div class="wrap">
+    <div class="grid g3" style="margin-top:0">
+      <article class="card"><span class="tag">À confirmer</span><h3>Centre de formation</h3><p>Ouvrir un espace avec des ordinateurs pour former les jeunes et les professionnels.</p></article>
+      <article class="card"><span class="tag">À confirmer</span><h3>Contrats de maintenance</h3><p>Proposer aux organisations un entretien régulier de leur parc informatique.</p></article>
+      <article class="card"><span class="tag">À confirmer</span><h3>Outils de gestion</h3><p>Développer des logiciels simples pour les écoles et les petites entreprises.</p></article>
+    </div>
+  </div></div>
+</section>
+
+<!-- RÉALISATIONS -->
+<section class="view" id="realisations">
+  <div class="pagehead"><div class="wrap"><h2>Nos réalisations</h2><p>Les travaux menés pour nos clients.</p></div></div>
+  <div class="sec"><div class="wrap">
+    <div class="grid g3" style="margin-top:0">
+      <article class="card"><div class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="30" rx="3"/><path d="M5 17h38"/></svg></div><span class="tag">Exemple à remplacer</span><h3>Site vitrine</h3><p>Présentez ici un site réalisé : le client, le besoin et le résultat.</p></article>
+      <article class="card"><div class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M18 6h12v11H18zM5 31h12v11H5zM31 31h12v11H31zM24 17v7M11 31v-7h26v7"/></svg></div><span class="tag">Exemple à remplacer</span><h3>Réseau de bureau</h3><p>Décrivez une installation : nombre de postes, câblage, Wi-Fi.</p></article>
+      <article class="card"><div class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 8h34v24H7zM24 32v9M15 41h18M15 25v-6M24 25v-11M33 25v-9"/></svg></div><span class="tag">Exemple à remplacer</span><h3>Formation d'équipe</h3><p>Indiquez le thème, la durée et le nombre de participants.</p></article>
+    </div>
+  </div></div>
+</section>
+
+<!-- ACTUALITÉS -->
+<section class="view" id="actualites">
+  <div class="pagehead"><div class="wrap"><h2>Actualités</h2><p>Les nouvelles de Wise-tech.</p></div></div>
+  <div class="sec"><div class="wrap">
+    <div class="grid g2" style="margin-top:0">
+      <article class="card"><time datetime="2026-12">Décembre 2026</time><h3>Wise-tech prépare son site web</h3><p>Ce site vous permettra de découvrir nos services, de suivre nos activités et de nous écrire.</p></article>
+      <article class="card"><span class="tag">Emplacement libre</span><h3>Prochaine actualité</h3><p>Une nouvelle offre, une session de formation ou un projet terminé.</p></article>
+    </div>
+  </div></div>
+</section>
+
+<!-- CONTACT -->
+<section class="view" id="contact">
+  <div class="pagehead"><div class="wrap"><h2>Contact</h2><p>Décrivez votre besoin, nous vous répondrons avec une proposition.</p></div></div>
+  <div class="sec"><div class="wrap split">
+    <dl class="coords">
+      <div><dt>Adresse</dt><dd data-c="adresse">À compléter</dd></div>
+      <div><dt>Téléphone</dt><dd data-c="telephone">À compléter</dd></div>
+      <div><dt>E-mail</dt><dd data-c="email">À compléter</dd></div>
+    </dl>
+    <div>
+      <form id="form">
+        <label>Votre nom<input id="nom" required autocomplete="name"></label>
+        <label>Votre téléphone ou e-mail<input id="joindre" required></label>
+        <label>Service souhaité
+          <select id="service"><option>Développement web et logiciel</option><option>Réseaux et maintenance</option><option>Formation et conseil</option><option>Autre demande</option></select>
+        </label>
+        <label>Votre message<textarea id="message" required></textarea></label>
+        <div><button class="btn" type="submit">Préparer le message</button></div>
+      </form>
+      <div id="result" hidden>
+        <label>Votre message est prêt. Il n'est pas encore envoyé.<textarea id="out" readonly></textarea></label>
+        <p id="how"></p>
+        <div class="actions" style="margin:0">
+          <button class="btn" type="button" id="copyBtn">Copier le message</button>
+          <a class="btn line" id="mailLink" hidden>Ouvrir ma messagerie</a>
+          <a class="btn line" id="waLink" target="_blank" rel="noopener" hidden>Ouvrir WhatsApp</a>
+        </div>
+        <p id="status" role="status"></p>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<div class="cable" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<footer>
+  <div class="wrap cols">
+    <div><h3>Wise-tech</h3><p>Technologie informatique : web, logiciels, réseaux, maintenance et formation.</p><div class="pwa-box" id="pwaBox" hidden><button class="btn ghost" type="button" id="installBtn" hidden>Installer l'application</button><small id="iosHint" hidden>Sur iPhone : touchez le bouton Partager, puis « Sur l'écran d'accueil ».</small></div></div>
+    <div><h3>Coordonnées</h3><ul>
+      <li data-c="adresse">Adresse à compléter</li>
+      <li>Tél. : <span data-c="telephone">à compléter</span></li>
+      <li>E-mail : <span data-c="email">à compléter</span></li>
+    </ul></div>
+    <div><h3>Liens utiles</h3><ul>
+      <li><a href="#accueil">Accueil</a></li><li><a href="#equipe">L'équipe</a></li><li><a href="#realisations">Réalisations</a></li><li><a href="#projets">Projets</a></li><li><a href="#contact">Contact</a></li>
+    </ul></div>
+    <div><h3>Suivez-nous</h3><ul id="social"><li>Liens à ajouter</li></ul></div>
+  </div>
+  <div class="wrap"><div class="copy">© 2026 Wise-tech. Tous droits réservés.</div></div>
+</footer>
+
+<script>
+(function(){
+  /* ====== VOS COORDONNÉES : remplissez entre les guillemets ====== */
+  var CONTACT = {
+    adresse:   "Kinshasa, RD Congo",
+    telephone: "",   // ex. +243 ...
+    email:     "",
+    whatsapp:  "",   // chiffres seulement, avec 243
+    facebook:  "", instagram: "", x: "", tiktok: ""   // liens complets https://
+  };
+  /* =============================================================== */
+
+  var $ = function(id){return document.getElementById(id)};
+  document.documentElement.classList.add('js');
+
+  document.querySelectorAll('[data-c]').forEach(function(el){
+    var v = CONTACT[el.getAttribute('data-c')];
+    if (v) el.textContent = v;
+  });
+  var nets = [['facebook','Facebook'],['instagram','Instagram'],['x','X'],['tiktok','TikTok']].filter(function(n){return CONTACT[n[0]]});
+  if (nets.length){
+    $('social').textContent = '';
+    nets.forEach(function(n){
+      var li=document.createElement('li'), a=document.createElement('a');
+      a.href=CONTACT[n[0]]; a.textContent=n[1]; a.target='_blank'; a.rel='noopener';
+      li.appendChild(a); $('social').appendChild(li);
+    });
+  }
+
+  /* Pages */
+  var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
+  function closeMenu(){
+    $('nav').classList.remove('open'); $('menuBtn').setAttribute('aria-expanded','false');
+    $('hasSub').classList.remove('open'); $('subBtn').setAttribute('aria-expanded','false');
+    if (document.activeElement && $('nav').contains(document.activeElement)) document.activeElement.blur();
+  }
+  function show(){
+    var id = location.hash.slice(1);
+    if (!views.some(function(v){return v.id===id})) id='accueil';
+    views.forEach(function(v){v.classList.toggle('active', v.id===id)});
+    document.querySelectorAll('#nav a').forEach(function(a){
+      if (a.getAttribute('href')==='#'+id) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    closeMenu(); window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', show);
+  show();
+  $('menuBtn').addEventListener('click', function(){
+    this.setAttribute('aria-expanded', $('nav').classList.toggle('open'));
+  });
+  $('subBtn').addEventListener('click', function(){
+    this.setAttribute('aria-expanded', $('hasSub').classList.toggle('open'));
+  });
+
+  /* Carrousel */
+  var track=$('track'), count=track.children.length, index=0, paused=false, hover=false;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mark(){ Array.prototype.forEach.call($('dots').children, function(d,i){d.setAttribute('aria-current', i===index)}); }
+  function go(n){ index=(n+count)%count; track.scrollTo({left:index*track.clientWidth, behavior: reduce?'auto':'smooth'}); mark(); }
+  for (var i=0;i<count;i++){ (function(n){
+    var b=document.createElement('button'); b.type='button'; b.className='dot'; b.setAttribute('aria-label','Diapositive '+(n+1));
+    b.addEventListener('click', function(){go(n)}); $('dots').appendChild(b);
+  })(i); }
+  mark();
+  var t;
+  track.addEventListener('scroll', function(){
+    clearTimeout(t); t=setTimeout(function(){ if(track.clientWidth){ index=Math.round(track.scrollLeft/track.clientWidth); mark(); } },120);
+  });
+  track.addEventListener('keydown', function(e){
+    if (e.key==='ArrowRight'){e.preventDefault(); go(index+1)}
+    if (e.key==='ArrowLeft'){e.preventDefault(); go(index-1)}
+  });
+  $('prev').addEventListener('click', function(){go(index-1)});
+  $('next').addEventListener('click', function(){go(index+1)});
+  $('pause').addEventListener('click', function(){
+    paused=!paused; this.textContent = paused?'Lecture':'Pause'; this.setAttribute('aria-pressed', paused);
+  });
+  track.addEventListener('mouseenter', function(){hover=true});
+  track.addEventListener('mouseleave', function(){hover=false});
+  if (reduce) $('pause').hidden = true;
+  else setInterval(function(){
+    if (!paused && !hover && !document.hidden && $('accueil').classList.contains('active') && !track.contains(document.activeElement)) go(index+1);
+  }, 6500);
+
+  /* Formulaire : prépare le texte, l'envoi se fait par la messagerie du visiteur */
+  $('form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var text = "Bonjour Wise-tech,\n\n" + $('message').value.trim() +
+      "\n\nService : " + $('service').value + "\nNom : " + $('nom').value.trim() + "\nContact : " + $('joindre').value.trim();
+    $('out').value = text;
+    var ways=[];
+    if (CONTACT.email){ ways.push("par e-mail à "+CONTACT.email);
+      $('mailLink').href="mailto:"+CONTACT.email+"?subject="+encodeURIComponent("Demande : "+$('service').value)+"&body="+encodeURIComponent(text); $('mailLink').hidden=false; }
+    if (CONTACT.whatsapp){ ways.push("par WhatsApp au +"+CONTACT.whatsapp);
+      $('waLink').href="https://wa.me/"+CONTACT.whatsapp+"?text="+encodeURIComponent(text); $('waLink').hidden=false; }
+    $('how').textContent = ways.length ? "Copiez-le, puis envoyez-le "+ways.join(" ou ")+"."
+      : "Les coordonnées de Wise-tech ne sont pas encore renseignées. Vous pouvez copier le message en attendant.";
+    $('status').textContent=''; $('result').hidden=false;
+  });
+  $('copyBtn').addEventListener('click', function(){
+    var fail=function(){ $('out').select(); $('status').textContent="Le texte est sélectionné : copiez-le avec votre appareil."; };
+    if (!navigator.clipboard) return fail();
+    navigator.clipboard.writeText($('out').value).then(function(){ $('status').textContent="Message copié."; }, fail);
+  });
+})();
+</script>
+<script src="pwa.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "Wise-tech",
+  "short_name": "Wise-tech",
+  "description": "Technologie informatique : développement web et logiciel, réseaux et maintenance, formation et conseil.",
+  "lang": "fr",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d2142",
+  "theme_color": "#0d2142",
+  "categories": ["business", "technology"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Nous contacter", "short_name": "Contact", "url": "./#contact" },
+    { "name": "Nos réalisations", "short_name": "Réalisations", "url": "./#realisations" },
+    { "name": "Actualités", "short_name": "Actualités", "url": "./#actualites" }
+  ]
+}
